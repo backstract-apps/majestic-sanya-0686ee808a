@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: majestic-sanya-0686ee808a-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-2ed3f9-coll-d07f2e75f48a47eabee1b8fc0de006ae/ # e.g. /infallible-naveen-... majestic-sanya-0686ee808a/
+  scaleTargetRef:
+    name: majestic-sanya-0686ee808a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: majestic-sanya-0686ee808a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

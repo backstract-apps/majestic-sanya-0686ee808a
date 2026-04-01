@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: majestic-sanya-0686ee808a-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: majestic-sanya-0686ee808a
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
